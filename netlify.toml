@@ -1,0 +1,23 @@
+# =====================================================================
+# Netlify configuration
+# =====================================================================
+# Netlify auto-detects Next.js and installs `@netlify/plugin-nextjs`,
+# but we pin everything explicitly here so builds are deterministic
+# whether you deploy from the dashboard, the CLI, or a fork.
+# ---------------------------------------------------------------------
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Match the Node version we develop against. Netlify defaults to 18,
+  # but Next 14 + the Next.js runtime is happiest on 20.
+  NODE_VERSION = "20"
+  # Skip the interactive Next.js telemetry prompt during CI builds.
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Official Next.js runtime — handles SSR, RSC, image optimization,
+# and turns each /app/api/* route into a Netlify Function automatically.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
